@@ -51,7 +51,8 @@ With the default assumptions (25 deals, half written off, `α = 1.2`, 2% fees, 2
 ## Limits of v0.1
 
 - **Waterfall:** one class of preferred shares and one class of common. No multiple rounds with seniority, no cap on participation, no option pool, no convertibles.
-- **Fund simulator:** no timing of cash flows (so no IRR), no follow-ons or reserves, no hurdle or GP catch-up, deals are independent. TVPI is measured at the end of the fund's life, when everything is distributed, so DPI equals TVPI.
+- **Fund simulator:** a deal is either written off or returns at least `x_min` (1x by default): there are no partial losses such as 0.3x, which makes the bottom of the distribution look better than reality. No timing of cash flows (so no IRR), no follow-ons or reserves, no hurdle or GP catch-up, deals are independent. TVPI is measured at the end of the fund's life, when everything is distributed, so DPI equals TVPI.
+- Fees are 2% a year for the whole 10-year life, with no step-down after the investment period: a heavy case.
 - Parameters are teaching assumptions, not estimates from data. The legal side (how these terms are written in Italy) is not covered yet.
 
 ## Why you can trust the numbers
@@ -79,7 +80,9 @@ tests/         node:test, hand-checked cases and invariants
 docs/          model assumptions and screenshots
 ```
 
-Plain HTML, CSS and ES modules: the page works from any static host, and the tests run on Node's built-in test runner. Controls have labels, the tabs work with the keyboard, and colours meet WCAG AA contrast in light and dark mode.
+Plain HTML, CSS and ES modules: the page works from any static host, and the tests run on Node's built-in test runner.
+
+Accessibility, checked by hand for v0.1: every control has a label; the tabs work with the keyboard (Tab to reach them, left and right arrows to switch); text colours were measured against WCAG AA (at least 4.5:1, most above 7:1) in light and dark mode, and input outlines and chart colours reach at least 3:1. There has been no full audit and no test with a screen reader yet.
 
 ## Next
 

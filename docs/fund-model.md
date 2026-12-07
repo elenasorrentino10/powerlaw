@@ -29,7 +29,7 @@ A seeded generator (mulberry32) makes every run repeatable: the same inputs and 
 
 ## What the model leaves out
 
-Timing of cash flows and IRR, follow-ons and reserves, recycling, hurdles and GP catch-up, fund expenses, correlation between deals (all deals are independent), and selection skill. Default parameters are illustrative assumptions, not estimates from data.
+Partial losses (a surviving deal never returns less than `x_min`), fee step-downs after the investment period, timing of cash flows and IRR, follow-ons and reserves, recycling, hurdles and GP catch-up, fund expenses, correlation between deals (all deals are independent), and selection skill. Default parameters are illustrative assumptions, not estimates from data.
 
 ## Tests
 
