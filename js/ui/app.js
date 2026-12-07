@@ -122,12 +122,19 @@ function renderHistogram(sorted, mean, median) {
     el.append(b);
   }
   for (const [cls, v] of [['median', median], ['mean', mean]]) {
-    if (v <= max) {
-      const line = document.createElement('span');
-      line.className = `line ${cls}`;
-      line.style.left = `${(v / max) * 100}%`;
-      el.append(line);
+    // A heavy tail can push the mean past the clipped axis: pin the line to the
+    // right edge and say so, instead of hiding it.
+    const line = document.createElement('span');
+    line.className = `line ${cls}`;
+    line.style.left = `${Math.min(v / max, 1) * 100}%`;
+    if (v > max) {
+      line.classList.add('off');
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = `${cls} ${x2(v)}, off the chart →`;
+      line.append(tag);
     }
+    el.append(line);
   }
   const axis = document.createElement('div');
   axis.className = 'hist-axis';

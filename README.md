@@ -3,7 +3,7 @@
 **Who gets paid when a startup exits? Why does the average venture fund look nothing like the typical one? Change the terms and watch the money move. It runs in your browser, with no framework, no server and no runtime dependencies.**
 
 [![CI](https://github.com/elenasorrentino10/powerlaw/actions/workflows/ci.yml/badge.svg)](https://github.com/elenasorrentino10/powerlaw/actions/workflows/ci.yml)
-![Status](https://img.shields.io/badge/status-v0.1%20under%20review-yellow)
+![Version](https://img.shields.io/badge/version-v0.1-blue)
 ![Runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -11,7 +11,7 @@
 
 > **For education only.** This is not financial, legal or tax advice. All companies and numbers are invented.
 
-> **Status: v0.1, under review.** Two tools are built and tested. The rest of the roadmap is listed below and is not built yet.
+> **Status: v0.1.** Complete and tested for this version: two tools, the waterfall and the fund simulator. The rest of the roadmap is listed under [Next](#next) and is not built yet.
 
 Free tools for founders first; later, a base for workshops with incubators and universities.
 

@@ -94,6 +94,10 @@ figure { margin: 0; }
 .hist .b { flex: 1; background: var(--accent); opacity: 0.85; border-radius: 2px 2px 0 0; }
 .hist .line { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--text); }
 .hist .line.median { border-left-style: dashed; }
+.hist .line .tag {
+  position: absolute; top: 4px; right: 6px; white-space: nowrap;
+  font-size: 0.8rem; color: var(--text); background: var(--surface); padding: 0 4px;
+}
 .hist-axis { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.8rem; }
 figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
 code { font-size: 0.92em; }
