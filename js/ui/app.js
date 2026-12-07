@@ -136,11 +136,11 @@ function renderHistogram(sorted, mean, median) {
     }
     el.append(line);
   }
+  document.querySelectorAll('.hist-axis').forEach((a) => a.remove()); // drop the previous run's axis
   const axis = document.createElement('div');
   axis.className = 'hist-axis';
   axis.innerHTML = `<span>0x</span><span>${x2(max / 2)}</span><span>${x2(max)}+ (last bar includes the top 2%)</span>`;
   el.after(axis);
-  document.querySelectorAll('.hist-axis').forEach((a, i, all) => { if (i < all.length - 1) a.remove(); });
 }
 
 function runFund() {
