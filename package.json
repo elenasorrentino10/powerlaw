@@ -1,0 +1,11 @@
+{
+  "name": "powerlaw",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser tools on venture capital and exits. No runtime dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\""
+  }
+}

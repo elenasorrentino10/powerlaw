@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>powerlaw · VC and exit tools</title>
+  <meta name="description" content="Educational browser tools on venture capital: exit waterfall and a power-law fund simulator. No framework, no server.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site">
+    <h1>powerlaw</h1>
+    <p class="lede">Who gets paid when a startup exits? Why does the average venture fund look nothing like the typical one? Change the terms and watch the money move.</p>
+    <p class="disclaimer" role="note"><strong>For education only.</strong> This is not financial, legal or tax advice. All companies and numbers are invented.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Tools">
+    <button role="tab" id="tab-waterfall" aria-controls="panel-waterfall" aria-selected="true">Waterfall</button>
+    <button role="tab" id="tab-fund" aria-controls="panel-fund" aria-selected="false" tabindex="-1">Fund simulator</button>
+  </nav>
+
+  <main>
+    <section id="panel-waterfall" role="tabpanel" aria-labelledby="tab-waterfall">
+      <h2>Who gets what at exit?</h2>
+      <p>One investor holds preferred shares; founders and team hold common shares. A liquidation preference decides who is paid first.</p>
+      <form class="controls" id="wf-form" onsubmit="return false">
+        <label for="wf-exit">Exit value (€M)
+          <input id="wf-exit" type="range" min="0" max="100" step="0.5" value="20">
+          <output id="wf-exit-out" for="wf-exit">20</output>
+        </label>
+        <label for="wf-invested">Amount invested (€M)
+          <input id="wf-invested" type="number" min="0" step="0.5" value="10">
+        </label>
+        <label for="wf-own">Investor ownership, as converted (%)
+          <input id="wf-own" type="number" min="0" max="100" step="1" value="40">
+        </label>
+        <label for="wf-mult">Preference multiple
+          <select id="wf-mult">
+            <option value="1" selected>1x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+            <option value="3">3x</option>
+          </select>
+        </label>
+        <label class="check" for="wf-part">
+          <input id="wf-part" type="checkbox"> Participating
+        </label>
+      </form>
+
+      <div class="result" aria-live="polite">
+        <div class="bar" id="wf-bar" aria-hidden="true"><span class="inv"></span><span class="com"></span></div>
+        <table>
+          <caption class="sr-only">Proceeds at the chosen exit</caption>
+          <tbody>
+            <tr><th scope="row"><span class="key inv"></span>Investor (preferred)</th><td id="wf-inv"></td></tr>
+            <tr><th scope="row"><span class="key com"></span>Founders and team (common)</th><td id="wf-com"></td></tr>
+          </tbody>
+        </table>
+        <p id="wf-note" class="note"></p>
+      </div>
+
+      <h3>Same exit, three term sheets</h3>
+      <p>Same exit value, amount and ownership as above. Only the terms change.</p>
+      <table class="compare">
+        <thead><tr><th scope="col">Terms</th><th scope="col">Investor</th><th scope="col">Founders and team</th></tr></thead>
+        <tbody id="wf-compare"></tbody>
+      </table>
+    </section>
+
+    <section id="panel-fund" role="tabpanel" aria-labelledby="tab-fund" hidden>
+      <h2>Why does one deal make the fund?</h2>
+      <p>Each deal is either written off or returns a multiple drawn from a Pareto distribution, <code>P(X &gt; x) = (x<sub>min</sub>/x)<sup>α</sup></code>. The simulator builds thousands of funds with a fixed seed and compares the average fund with the typical one.</p>
+      <form class="controls" id="fd-form">
+        <label for="fd-deals">Number of deals
+          <input id="fd-deals" type="number" min="1" max="500" step="1" value="25">
+        </label>
+        <label for="fd-loss">Deals written off (%)
+          <input id="fd-loss" type="number" min="0" max="100" step="1" value="50">
+        </label>
+        <label for="fd-alpha">Tail index α (lower = fatter tail)
+          <input id="fd-alpha" type="number" min="0.5" max="5" step="0.1" value="1.2">
+        </label>
+        <label for="fd-xmin">Smallest multiple of a surviving deal
+          <input id="fd-xmin" type="number" min="0" max="5" step="0.1" value="1">
+        </label>
+        <label for="fd-fee">Management fee per year (%)
+          <input id="fd-fee" type="number" min="0" max="5" step="0.1" value="2">
+        </label>
+        <label for="fd-carry">Carry (%)
+          <input id="fd-carry" type="number" min="0" max="50" step="1" value="20">
+        </label>
+        <label for="fd-funds">Simulated funds
+          <input id="fd-funds" type="number" min="100" max="100000" step="100" value="10000">
+        </label>
+        <label for="fd-seed">Seed
+          <input id="fd-seed" type="number" min="0" step="1" value="42">
+        </label>
+        <button type="submit">Run simulation</button>
+      </form>
+      <p id="fd-error" class="error" role="alert"></p>
+
+      <div class="result" aria-live="polite">
+        <dl class="stats" id="fd-stats"></dl>
+        <figure>
+          <div class="hist" id="fd-hist" role="img" aria-label="Histogram of net TVPI across simulated funds"></div>
+          <figcaption>Net TVPI across simulated funds. The dashed line is the median, the solid line the mean.</figcaption>
+        </figure>
+        <p class="note" id="fd-assume"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <p>Open source under the MIT license. <a href="https://github.com/elenasorrentino10/powerlaw">Source and tests on GitHub</a>. Model assumptions: <a href="https://github.com/elenasorrentino10/powerlaw/blob/main/docs/fund-model.md">fund-model.md</a>.</p>
+  </footer>
+
+  <script type="module" src="js/ui/app.js"></script>
+</body>
+</html>

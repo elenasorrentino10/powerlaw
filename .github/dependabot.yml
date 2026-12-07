@@ -1,0 +1,19 @@
+version: 2
+updates:
+  # The site has no runtime dependencies; only the CI actions need updates.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+  # package.json has no dependencies today; this keeps any future dev tool in check.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    versioning-strategy: increase-if-necessary
+    groups:
+      npm:
+        patterns: ["*"]
